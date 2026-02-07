@@ -1,0 +1,138 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Press Start 2P", cursive;
+  overflow-x: hidden;
+}
+
+.letter-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter-page__bg {
+  position: fixed;
+  inset: 0;
+  background: url("images/bg.gif") center center / cover no-repeat;
+  z-index: 0;
+}
+
+.letter-page__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.25) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  pointer-events: none;
+}
+
+.letter-page__content {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  width: 100%;
+}
+
+.letter-page__title {
+  font-size: clamp(0.5rem, 2.5vw, 0.75rem);
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+
+.letter-page__letter {
+  background: rgba(255, 255, 255, 0.95);
+  border: 4px solid #ffb8d0;
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow:
+    0 6px 0 rgba(0, 0, 0, 0.25),
+    3px 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.letter-page__letter p {
+  font-size: 0.5rem;
+  line-height: 2.2;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+.letter-page__letter p:last-child {
+  margin-bottom: 0;
+}
+
+.letter-page__player {
+  margin-bottom: 2rem;
+}
+
+.letter-page__player-label {
+  font-size: 0.4rem;
+  color: #ffd4e5;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.letter-page__player iframe {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 4px solid #ffb8d0;
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.25),
+    2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.letter-page__back {
+  display: block;
+  text-align: center;
+  font-size: 0.5rem;
+  color: #fff;
+  text-decoration: none;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  padding: 0.75rem;
+  transition: color 0.2s ease;
+}
+
+.letter-page__back:hover {
+  color: #ffd4e5;
+}
+
+.site-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.35rem;
+  color: #fff;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("images/background.jfif") center bottom / cover no-repeat;
+}

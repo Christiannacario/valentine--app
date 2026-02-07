@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Notes of Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="surprise4.css">
+</head>
+<body>
+  <div class="notes-page">
+    <div class="notes-page__bg"></div>
+
+    <div class="notes-page__content">
+      <h1 class="notes-page__title">LITTLE NOTES OF LOVE ♥</h1>
+      <p class="notes-page__subtitle">Tiny surprises, little reminders, all wrapped in love.</p>
+
+      <div class="notes-page__buttons">
+        <div class="notes-page__card" data-note="1">
+          <div class="notes-page__card-img">
+            <img src="images/cat1.gif" alt="Note 1" />
+          </div>
+          <button type="button" class="notes-page__btn">click here</button>
+        </div>
+
+        <div class="notes-page__card" data-note="2">
+          <div class="notes-page__card-img">
+            <img src="images/cat2.gif" alt="Note 2" />
+          </div>
+          <button type="button" class="notes-page__btn">click here</button>
+        </div>
+
+        <div class="notes-page__card" data-note="3">
+          <div class="notes-page__card-img">
+            <img src="images/cat3.gif" alt="Note 3" />
+          </div>
+          <button type="button" class="notes-page__btn">click here</button>
+        </div>
+      </div>
+
+      <p class="notes-page__hint">open it from left to right &lt;3</p>
+
+      <a href="desktop.html" class="notes-page__back">← Back to Desktop</a>
+    </div>
+
+    <!-- Modal for notes -->
+    <div class="notes-page__modal" id="noteModal">
+      <div class="notes-page__modal-content">
+        <button type="button" class="notes-page__modal-close" id="closeModal" aria-label="Close">×</button>
+        <div class="notes-page__modal-body" id="noteBody"></div>
+      </div>
+    </div>
+
+    <!-- Unlocked overlay (shows after all 3 notes are opened) -->
+    <div class="notes-page__unlocked" id="unlockedOverlay">
+      <div class="notes-page__unlocked-banner">
+        <p class="notes-page__unlocked-text">wait... i think you unlocked something</p>
+        <p class="notes-page__unlocked-text notes-page__unlocked-text--highlight">hmm... i think a special surprise</p>
+        <p class="notes-page__unlocked-hint">click your reply</p>
+        <button type="button" class="notes-page__unlocked-btn" id="whatIsItBtn">what is it?</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">created by: chankakazdev</footer>
+  <script src="surprise4.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Press Start 2P", cursive;
+  overflow-x: hidden;
+}
+
+.notes-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notes-page__bg {
+  position: fixed;
+  inset: 0;
+  background: url("images/bg.gif") center center / cover no-repeat;
+  z-index: 0;
+}
+
+.notes-page__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.25) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  pointer-events: none;
+}
+
+.notes-page__content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+}
+
+.notes-page__title {
+  font-size: clamp(0.5rem, 2.5vw, 0.75rem);
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  margin-bottom: 0.5rem;
+  line-height: 1.8;
+}
+
+.notes-page__subtitle {
+  font-size: 0.4rem;
+  color: #ffd4e5;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.notes-page__buttons {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.notes-page__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.notes-page__card:hover {
+  transform: translateY(-4px);
+}
+
+.notes-page__card-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #ffb8d0;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 6px 0 rgba(0, 0, 0, 0.25),
+    3px 3px 0 rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notes-page__card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.notes-page__btn {
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.4rem;
+  color: #fff;
+  background: linear-gradient(180deg, #e85a7a 0%, #c94a68 100%);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.notes-page__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.notes-page__btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.notes-page__hint {
+  font-size: 0.35rem;
+  color: #ffd4e5;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  margin-bottom: 1.5rem;
+  line-height: 2;
+}
+
+.notes-page__back {
+  display: inline-block;
+  font-size: 0.5rem;
+  color: #fff;
+  text-decoration: none;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  padding: 0.75rem;
+  transition: color 0.2s ease;
+}
+
+.notes-page__back:hover {
+  color: #ffd4e5;
+}
+
+/* Modal */
+.notes-page__modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.notes-page__modal.is-open {
+  display: flex;
+}
+
+.notes-page__modal-content {
+  position: relative;
+  background: #fff;
+  border: 5px solid #ffb8d0;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.25);
+}
+
+.notes-page__modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.notes-page__modal-close:hover {
+  color: #e85a7a;
+}
+
+.notes-page__modal-body {
+  font-size: 0.85rem;
+  line-height: 2.2;
+  color: #1a1a1a;
+}
+
+/* Unlocked overlay */
+.notes-page__unlocked {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.notes-page__unlocked.is-open {
+  display: flex;
+}
+
+.notes-page__unlocked-banner {
+  background: rgba(45, 55, 45, 0.95);
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  border: 4px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.2);
+}
+
+.notes-page__unlocked-text {
+  font-size: 0.55rem;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  margin-bottom: 0.75rem;
+  line-height: 1.8;
+}
+
+.notes-page__unlocked-text--highlight {
+  font-size: 0.6rem;
+}
+
+.notes-page__unlocked-hint {
+  font-size: 0.35rem;
+  color: #e8f0e8;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.notes-page__unlocked-btn {
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.5rem;
+  color: #fff;
+  background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+  border: 3px solid #fff;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.notes-page__unlocked-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
+}
+
+.notes-page__unlocked-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 600px) {
+  .notes-page__buttons {
+    gap: 1rem;
+  }
+
+  .notes-page__card-img {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+.site-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.35rem;
+  color: #fff;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("images/background.jfif") center bottom / cover no-repeat;
+}
